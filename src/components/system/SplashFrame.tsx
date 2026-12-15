@@ -36,7 +36,8 @@ export function SplashFrame({
           height={773}
           priority
           sizes="(min-width: 640px) 192px, 160px"
-          src="/uno-rally-logo-new.png"
+          src="/uno-rally-logo-new.webp"
+          unoptimized
           width={1228}
         />
         <div className="w-full max-w-[14rem]">

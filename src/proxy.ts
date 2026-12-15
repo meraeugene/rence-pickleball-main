@@ -38,11 +38,21 @@ export async function proxy(request: NextRequest) {
     },
   );
 
+  if (!request.nextUrl.pathname.startsWith("/admin")) {
+    // API and auth routes verify the user themselves (getUser / requireAdmin),
+    // so here we only refresh the session cookie when it has expired.
+    // getSession() reads the cookie locally and skips the network round-trip
+    // that getUser() makes on every request, including every SWR poll.
+    await supabase.auth.getSession();
+    return response;
+  }
+
+  // Admin pages: verify the user with Supabase before allowing access.
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (request.nextUrl.pathname.startsWith("/admin")) {
+  {
     const isAdmin = Boolean(
       user?.email && getAdminEmails().includes(user.email.toLowerCase()),
     );

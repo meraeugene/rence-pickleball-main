@@ -141,7 +141,7 @@ export function AdminBookingDashboard({
           ? serverFallbackData
           : undefined,
       revalidateOnFocus: true,
-      refreshInterval: 10000,
+      refreshInterval: 120000,
     },
   );
   const scheduleKey = `/api/admin/schedule?date=${scheduleDate}`;
@@ -152,7 +152,7 @@ export function AdminBookingDashboard({
   } = useSWR<SchedulePayload, Error>(
     view === "schedule" && !adminMutationLockError ? scheduleKey : null,
     fetchSchedule,
-    { revalidateOnFocus: true, refreshInterval: 10000 },
+    { revalidateOnFocus: true, refreshInterval: 120000 },
   );
   const activeData = data || serverFallbackData;
   const activeBookingRows = activeData.bookingRows;

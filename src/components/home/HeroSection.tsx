@@ -6,7 +6,7 @@ import type { BusinessRules } from "@/types/bookingSettings";
 export function HeroSection({ businessRules, preview = false }: { businessRules: BusinessRules; preview?: boolean }) {
   return (
     <section id="home" className="modern-hero relative overflow-hidden bg-black">
-      <Image alt="UNO RALLY indoor pickleball court" className="object-cover object-center" fill priority quality={75} sizes="100vw" src="/uno-rally-court-hero.png" />
+      <Image alt="UNO RALLY indoor pickleball court" className="object-cover object-center" fill priority quality={75} sizes="100vw" src="/uno-rally-court-hero.webp" unoptimized />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9),rgba(0,0,0,0.48)),linear-gradient(0deg,#000,transparent_70%)]" />
       <div className="site-container relative pb-10 pt-36 sm:pt-44">
         <div className="max-w-2xl">

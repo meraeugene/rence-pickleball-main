@@ -70,7 +70,7 @@ export function AuthButton({ bookings = [] }: AuthButtonProps) {
     fetchAdminNotifications,
     {
       revalidateOnFocus: true,
-      refreshInterval: auth.open ? 10000 : 0,
+      refreshInterval: auth.open ? 120000 : 0,
     },
   );
 

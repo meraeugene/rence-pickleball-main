@@ -2,9 +2,9 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 const amenities = [
-  { title: "Pro courts", body: "Black courts, pro lights, pro spacing.", image: "/amenity-court.png", number: "01" },
-  { title: "Roofed courts", body: "Covered play. Stay focused on the rally.", image: "/amenity-roof.png", number: "02" },
-  { title: "Between games", body: "Take a break. Catch up with your crew.", image: "/amenity-coffee.png", number: "03" },
+  { title: "Pro courts", body: "Black courts, pro lights, pro spacing.", image: "/amenity-court.webp", number: "01" },
+  { title: "Roofed courts", body: "Covered play. Stay focused on the rally.", image: "/amenity-roof.webp", number: "02" },
+  { title: "Between games", body: "Take a break. Catch up with your crew.", image: "/amenity-coffee.webp", number: "03" },
 ];
 
 export function AmenitiesSection() {
@@ -20,7 +20,7 @@ export function AmenitiesSection() {
             <article className="modern-amenity-card silver-border glass-panel overflow-hidden rounded-[1.5rem]" key={amenity.number}>
               <div className="modern-amenity-image relative bg-black/50">
                 <span className="absolute left-5 top-5 z-10 text-[0.6rem] tracking-widest text-zinc-500">{amenity.number}</span>
-                <Image alt={amenity.title} src={amenity.image} fill className="object-contain p-6 opacity-95" sizes="(min-width: 1024px) 35vw, 100vw" />
+                <Image alt={amenity.title} src={amenity.image} unoptimized fill className="object-contain p-6 opacity-95" sizes="(min-width: 1024px) 35vw, 100vw" />
               </div>
               <div className="modern-amenity-copy p-6">
                 <h3 className="font-display text-base font-black uppercase leading-relaxed text-white">{amenity.title}</h3>
